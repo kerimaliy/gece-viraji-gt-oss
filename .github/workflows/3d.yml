@@ -1,0 +1,63 @@
+name: Original 3D Android and LAN checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Audit tracked source and build clean export
+        run: python3 tools/source_audit.py --archive
+      - name: Build from source
+        run: |
+          rustup target add wasm32-unknown-unknown
+          sh tools/build.sh
+          node tools/build.mjs
+      - name: Verify standalone license notices
+        run: |
+          test -s dist/Gece-Viraji-OSS-3D.html
+          grep -Fq 'Copyright (c) 2026 Kerim Ali Ünal' dist/Gece-Viraji-OSS-3D.html
+          grep -Fq 'Copyright © 2010-2025 three.js authors' dist/Gece-Viraji-OSS-3D.html
+      - name: Core WASM checks
+        run: node checks/core.mjs
+      - name: Chromium WebGL and input checks
+        run: node checks/three-d.mjs
+      - name: Build desktop LAN relay
+        run: python3 tools/android_lan.py --relay-only
+      - name: Two-client LAN room and race start
+        run: node checks/lan.mjs
+      - name: Install Android SDK
+        if: always() && !cancelled()
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          manager="$(command -v sdkmanager || find "$sdk/cmdline-tools" -name sdkmanager -type f | head -n 1)"
+          test -x "$manager"
+          yes | "$manager" --licenses >/dev/null || true
+          "$manager" "platforms;android-35" "build-tools;35.0.0"
+      - name: Build and verify Android debug APK
+        if: always() && !cancelled()
+        run: python3 tools/android_lan.py
+      - name: Source-only release candidate archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gece-viraji-oss-source
+          path: |
+            dist/Gece-Viraji-GT-OSS-source.zip
+            dist/Gece-Viraji-GT-OSS-source.zip.sha256
+          retention-days: 14
+      - name: Private test-build artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gece-viraji-oss-android-lan
+          path: |
+            dist/Gece-Viraji-OSS-Android-debug.apk
+            dist/LAN.jar
+            dist/Gece-Viraji-OSS-3D.html
+          retention-days: 7

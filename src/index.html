@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1016" />
+    <link rel="icon" href="data:," />
+    <title>Gece Virajı GT — OSS Android &amp; LAN candidate</title>
+
+    <style rel="stylesheet" crossorigin>@@game.css@@</style>
+  </head>
+  <body data-mode="menu">
+    <section id="boot" role="status"><div>
+      <svg class="bootMark"><use href="#gv-mark"/></svg><small>GT &nbsp; / &nbsp; 6.2.0.5 OSS-3D</small>
+      <strong>GECE <i>VİRAJI</i></strong><div class="trackline"></div>
+      <span id="bootStep">Motor hazırlanıyor</span>
+    </div></section>
+    <canvas id="stage"></canvas>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="gv-mark" viewBox="0 0 77 34">
+        <path stroke="none" fill="currentColor" d="M11 0h32l-3 8H18l-6 18h13l1.5-5H19l2.5-7H39l-7 20H0zM46 0h10l-2 21L67 0h10L55 34H43z"/>
+      </symbol>
+      <symbol id="race-flag" viewBox="0 0 24 24">
+        <path d="M3 22 7 3h15l-3 12H5"/>
+        <path fill="currentColor" stroke="none" d="M7 3h5l-1.5 6h-5zm3.5 6h5L14 15H9zm6.5-6h5l-1.5 6h-5z"/>
+      </symbol>
+      <symbol id="cloud" viewBox="0 0 24 24">
+        <path d="M8 19h10a4 4 0 1 0-1-8 6 6 0 0 0-12 1 3.5 3.5 0 1 0 3 7zM16 3v2m6 1-2 1" />
+      </symbol>
+      <symbol id="song" viewBox="0 0 24 24">
+        <path d="M9 17V5l12-2v12M9 9l12-2" />
+        <ellipse cx="6" cy="17" rx="3" ry="2.5" />
+        <ellipse cx="18" cy="15" rx="3" ry="2.5" />
+      </symbol>
+      <symbol id="sliders" viewBox="0 0 24 24">
+        <path d="M3 6h3m5 0h10M3 18h10m5 0h3" />
+        <circle cx="8.5" cy="6" r="2.6" />
+        <circle cx="15.5" cy="18" r="2.6" />
+      </symbol>
+      <symbol id="pedal" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="20" rx="3" />
+        <path d="M10 6v12m4-12v12" />
+      </symbol>
+      <symbol id="handbrake" viewBox="0 0 24 24">
+        <path d="M3 19h16l2 2H3zM6 19l8-10m-5 10 7-8M15 11l-2-2 5-6 3 2z" />
+      </symbol>
+      <symbol id="stop" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7" />
+        <path d="M4 5q-5 7 0 14M20 5q5 7 0 14M12 8v5m0 3h.01" />
+      </symbol>
+      <symbol id="wheel-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="2" />
+        <path d="m2 10 8 2m4 0 8-2M12 14v8" />
+      </symbol>
+      <symbol id="camera-icon" viewBox="0 0 24 24">
+        <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
+        <circle cx="12" cy="13" r="4" />
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8M18 4q8 8 0 16" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="13.5" r="8.5" />
+        <path d="M10 2h4m4 4 2-2m-8 9 3-4" />
+      </symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path d="M6 3h12v5q0 8-6 8T6 8zM6 5H2q0 6 5 6m11-6h4q0 6-5 6M12 16v5m-4 0h8" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m5 4 8 8-8 8m8-16 8 8-8 8" stroke-width="3" /></symbol>
+    </svg>
+    <div id="tools">
+      <button id="camera" aria-label="Kamera değiştir">
+        <svg><use href="#camera-icon" /></svg>
+      </button>
+      <div id="wallet"><span id="levelTag"></span><b id="fundsTag"></b></div>
+      <button id="settings" aria-haspopup="dialog" aria-label="Ayarlar">
+        <svg><use href="#sliders" /></svg>Ayarlar
+      </button>
+      <button id="sound" aria-label="Motor ve lastik sesini aç veya kapat">
+        <svg><use href="#speaker" /></svg>
+      </button>
+      <button id="full" aria-label="Tam ekran">
+        <svg><use href="#expand" /></svg>
+      </button>
+      <button id="pause" aria-label="Duraklat">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" /></svg>
+      </button>
+    </div>
+    <output id="saveWarning" hidden>Kayıt yapılamadı · Depolama alanını kontrol et</output>
+    <section id="menu">
+      <h1 class="wordmark"><svg aria-hidden="true"><use href="#gv-mark"/></svg>GECE VİRAJI <em>GT</em></h1>
+      <div class="intro">
+        <button id="eventBtn" aria-haspopup="dialog" aria-label="Harita ve etkinlik seç">
+          <span class="modeTitle"><span id="modeTitle"></span><i aria-hidden="true"></i></span>
+          <span class="trackSelect">
+            <span id="circuit" aria-hidden="true"></span>
+            <span class="routeText"><small>PİST VE MOD</small><strong id="place">Liman 07</strong></span>
+            <svg class="more" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          </span>
+        </button>
+        <button class="meta" id="myRecords" aria-haspopup="dialog">
+          <svg><use href="#clock" /></svg><strong id="eventLabel"></strong>
+          <span class="divider"></span><svg><use href="#cup" /></svg><strong id="recordName"></strong>
+          <b class="best"></b><span aria-hidden="true">›</span>
+        </button>
+        <button class="go" id="start">
+          <svg><use href="#race-flag"/></svg><span id="startLabel">BAŞLA</span><svg><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <div id="profiles">
+        <button id="prev" aria-label="Önceki sürüş modu">‹</button>
+        <button id="profilePicker" aria-haspopup="dialog">
+          <small>SÜRÜŞ MODU</small><strong id="profile"></strong>
+        </button>
+        <button id="next" aria-label="Sonraki sürüş modu">›</button>
+      </div>
+      <nav id="nav" aria-label="Oyun menüsü">
+        <button id="garageBtn"><svg viewBox="0 0 24 24"><path d="M3 10 6 4h12l3 6v9h-3v-2H6v2H3zM3 10h18M6 13h2m8 0h2"/></svg><span>Garaj<small id="currentCar"></small></span></button>
+      <button id="cityBtn"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"/></svg>Şehir</button>
+      <button id="wifi"><svg viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-3 8 0"/><circle cx="12" cy="20" r="1"/></svg>Wi-Fi</button>
+        <button id="bestFilm" disabled><svg viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 8M3 3v6h6M10 9l5 3-5 3z"/></svg>Tekrar</button>
+      </nav>
+
+    </section>
+    <output id="countdown" hidden aria-live="polite"></output>
+    <section id="hud">
+      <div id="lanTags"></div><output hidden id="lanMeter"></output>
+      <div id="scoreboard">
+        <div><small id="clockTitle">SÜRE</small><b id="time"></b></div>
+        <div><small id="scoreTitle">SKOR</small><b id="score"></b></div>
+      </div>
+      <div id="chain" hidden><b id="pending"></b> <em id="multi"></em><small>KOMBO</small></div>
+      <div id="notice"></div>
+      <div id="mission"></div><output hidden id="cityToast"></output><output id="runway" hidden></output>
+      <button id="fps" hidden aria-label="Kare süresi ayrıntıları" aria-expanded="false"></button>
+      <div id="viewTitle"></div>
+      <canvas id="map" aria-label="Pist haritası" width="220" height="280"></canvas>
+      <div id="speed">
+        <strong></strong><span>KM/H</span>
+        <div id="transmission" hidden><output id="gearInfo"></output></div>
+        <div class="speedTrack"><i></i></div>
+      </div>
+      <div id="pads" class="touch">
+        <div id="lever" data-shift="lever" role="group" aria-label="Sıralı vites kolu">
+          <button aria-label="Vites yükselt" id="upshift"><svg><use href="#arrow"/></svg></button>
+          <span aria-hidden="true">M</span>
+          <button aria-label="Vites düşür" id="downshift"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <div id="steer" data-control="turn">
+          <svg><use href="#arrow" /></svg><i></i><svg><use href="#arrow" /></svg>
+        </div>
+        <div id="wheelPad" data-control="wheel">
+          <svg id="roundWheel" viewBox="-60 -60 120 120" aria-label="Yarış direksiyonu">
+            <defs>
+              <linearGradient id="alloy" x2="0" y2="1">
+                <stop stop-color="#d1efff"/><stop offset=".28" stop-color="#49607a"/>
+                <stop offset=".7" stop-color="#1a2139"/><stop offset="1" stop-color="#809fb8"/>
+              </linearGradient>
+              <radialGradient id="leather">
+                <stop offset=".73" stop-color="#040718"/><stop offset=".84" stop-color="#304265"/>
+                <stop offset=".93" stop-color="#121a31"/><stop offset="1" stop-color="#060c1c"/>
+              </radialGradient>
+            </defs>
+            <circle r="56" stroke="#acdeee" fill="#09122855" stroke-width="1"/>
+            <path d="M-48 -10L-12 -7Q0 -15 12 -7L48 -10V3L18 11L7 49H-7L-18 11L-48 3Z" fill="url(#alloy)" stroke="#131829"/>
+            <path d="M-50 -4L-22 0M50 -4L22 0M0 20V46" stroke="#080e20" stroke-width="5"/>
+            <path d="M-40 -3L-25 -1M25 -1L40 -3" stroke="#75f6ff" stroke-width="1.5"/>
+            <circle r="47.5" stroke="url(#leather)" stroke-width="15"/>
+            <circle r="41.5" stroke="#6789a0" stroke-dasharray="1 3" stroke-width="1"/>
+            <path d="M-45 -30A54 54 0 0 1 -13 -52M13 -52A54 54 0 0 1 45 -30" stroke="#5ef6ff"/>
+            <path d="M-3 -54H3V-41H-3Z" fill="#ff913c" stroke="#ffc183" stroke-width="1"/>
+            <circle r="17" fill="#0a1125" stroke="url(#alloy)" stroke-width="3"/>
+            <path d="M-10 5L-5 -5M-4 5L1 -5M2 5L7 -5" stroke="#5efaff" stroke-width="3"/>
+          </svg>
+        </div>
+        <div id="stickZone" data-control="stick"><div id="stick"><i></i></div></div>
+        <button data-control="left" aria-label="Sol">
+          <svg><use href="#arrow" /></svg></button
+        ><button data-control="right" aria-label="Sağ">
+          <svg><use href="#arrow" /></svg>
+        </button>
+        <div id="tiltPad"><div id="level"><i></i></div><button id="calibrate">Ortala</button><span id="tiltInfo">Eğerek sür</span></div>
+        <button data-control="brake">
+          <svg><use href="#stop" /></svg>FREN
+        </button>
+        <button data-control="hand">
+          <svg><use href="#handbrake" /></svg>EL FRENİ
+        </button>
+        <button data-control="gas">
+          <svg><use href="#pedal" /></svg>GAZ
+        </button>
+      <button id="nitro" data-shift="nitro" type="button" aria-label="Nitro" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1 3 14h7l-2 9 13-14h-8z"/></svg>
+        <span><b>NİTRO</b><output>55</output></span>
+        <i><em></em></i><small></small>
+      </button>
+      </div>
+    </section>
+    <section class="modal" id="overlay">
+      <div class="pitSheet">
+      <span class="sessionMark"><svg><use href="#race-flag"/></svg><span id="sessionType"></span></span>
+      <p id="overlayTitle"></p>
+      <h2></h2>
+      <div id="result"></div>
+      <div id="earnings"></div>
+      <div class="actions">
+        <button class="go" id="again"></button><button id="restart" hidden>Yeniden başla</button><button id="watch">Tekrarı izle</button
+        ><button id="nextStage">Sonraki görev</button>
+      </div>
+      <button id="toCity" hidden>Şehre dön</button><button id="recover">Yola dön</button>
+      <button id="pauseControls">Kontroller</button><button id="stopFree">Sürüşü bitir</button><button id="home">Ana menü</button>
+      </div>
+    </section>
+    <dialog id="profileList" aria-labelledby="profileHeading">
+      <header><h2 id="profileHeading">Sürüş modu</h2><button data-close aria-label="Kapat">×</button></header>
+      <div id="handlingChoices"></div>
+    </dialog>
+    <dialog id="atlas" aria-labelledby="atlasTitle">
+      <header><div><small id="cityWeek"></small><h2 id="atlasTitle">İstanbul</h2></div>
+        <div id="seasonPanel"><b id="seasonTotal"></b><progress max="300" id="seasonProgress"></progress><span id="seasonNext"></span></div>
+        <button id="cityClub"></button><button id="cityClose" aria-label="Kapat">×</button></header>
+      <div id="atlasGrid">
+        <div id="cityChart">
+          <canvas width="680" height="520" id="chart" aria-label="İstanbul şehir haritası"></canvas>
+          <button id="cityBackup">Kayıt</button><button id="liveStop" aria-label="Saatlik etkinlik"></button>
+        </div>
+        <div id="atlasInfo">
+          <div id="stops"></div>
+          <p id="cityNote" role="status"></p>
+          <div id="cityTravel"><button id="pinStop">Rota çiz</button><button id="visit"></button></div>
+        </div>
+      </div>
+      <footer><div class="carCount"><label><input id="commute" type="checkbox"> Şehir trafiği</label><input id="citySize" type="range" min="1" max="8" step="1" aria-label="Şehir trafiği"><output for="citySize"></output></div><span id="stamps"></span><button id="explore">Şehre gir →</button></footer>
+    </dialog>
+    <dialog id="boards">
+      <header><h2 id="boardTitle"></h2><button data-close aria-label="Kapat">×</button></header>
+      <div class="switches" id="boardTabs"><button value="S">Standart</button><button value="F">Serbest</button><button value="H">Geçmiş</button></div>
+      <p id="boardHint"></p><div id="boardRows"></div>
+    </dialog>
+    <dialog id="transfer">
+      <header><h2>Kariyer aktarımı</h2><button data-close aria-label="Kapat">×</button></header>
+      <div class="lanRow"><button id="saveExport">JSON indir</button><label for="saveFile">Dosya aç</label>
+        <input id="saveFile" type="file" accept=".json,application/json" hidden></div>
+      <textarea id="saveText" aria-label="Yedek metni" placeholder="Yedek metnini buraya yapıştır" spellcheck="false" maxlength="524416"></textarea>
+      <p role="status" id="fileInfo"></p><button class="go" id="applyFile" disabled>İçe aktar</button>
+    </dialog>
+    <dialog id="citySaves">
+      <h2>Kariyer yedeği</h2><p>Garaj, bakiye, görevler, şehir konumu ve tek oyunculu sezon ilerlemesi bu cihazda saklanır. Wi-Fi hesabı ayrıdır.</p>
+      <p id="saveInfo" role="status"></p>
+      <button id="keepSave">Yedekle</button><button id="loadSave">Geri yükle</button><button id="transferOpen">Dosya aktar</button><button id="backSave">Kapat</button>
+    </dialog>
+    <dialog id="lanPanel" aria-labelledby="lanTitle">
+      <header><div><small>GECE VİRAJI &nbsp; / &nbsp; YEREL AĞ</small><h2 id="lanTitle">Wi-Fi yarışı</h2></div>
+        <button id="lanExit" aria-label="Odadan çık">×</button></header>
+      <div id="lanSetup">
+        <div class="lanRow">
+          <label>Sürücü adı<input id="lanName" maxlength="14" autocomplete="off" placeholder="Adın"></label>
+          <span id="lanGarage"></span><button id="lanProfile">Wi-Fi profili</button>
+        </div>
+        <div class="lanCols">
+          <section>
+            <h3><svg aria-hidden="true"><use href="#race-flag"/></svg> Yeni oda</h3>
+            <p id="lanRoute"></p><button id="lanFormat"></button>
+            <div class="lanRow" id="botPicker"><label for="lanBots">Rakip <output id="lanCount">0</output></label><input type="range" min="0" max="14" value="0" id="lanBots"></div>
+            <button id="lanStyle" hidden></button>
+            <label><input type="checkbox" id="lanClub"> Şehir • Kulüp yarışı</label>
+            <label><input type="checkbox" id="lanPublic"> Hızlı eşleşmeye aç</label>
+            <button id="lanHost" class="lanPrimary">Oda oluştur</button>
+          </section>
+          <section>
+            <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h12m-5-5 5 5-5 5M13 3h8v18h-8"/></svg> Odaya katıl</h3>
+            <div class="lanRow"><input id="lanIP" placeholder="Oda anahtarı veya IP" aria-label="Oda anahtarı veya IP" maxlength="96" autocomplete="off"><button id="lanFind">Bul</button></div>
+            <div id="lanFound"></div>
+            <input id="lanPin" inputmode="numeric" placeholder="Kod (özel odalar için)" aria-label="Özel oda kodu" maxlength="6" autocomplete="off">
+            <button id="lanJoin" class="lanPrimary">Katıl</button>
+          </section>
+        </div>
+      </div>
+      <div id="lanLobby" hidden>
+        <div class="lanRow"><b id="lanRoom"></b><button id="lanEdit" hidden aria-haspopup="dialog">Yarış ayarları ›</button><button id="lanCopy">Daveti kopyala</button></div>
+        <p id="lanField"></p><div id="lanRoster"></div>
+        <div class="lanRow"><span id="lanInfo"></span><button class="lanPrimary" id="lanAction"></button></div>
+      </div>
+      <div id="lanAccount" hidden>
+        <p id="lanBalance"></p>
+        <p>Yalnızca Wi-Fi adın, yarış bakiyen ve son sonuçların. Kariyerine dokunulmaz.</p>
+        <input id="lanVault" type="url" placeholder="İsteğe bağlı kişisel HTTPS kasası" aria-label="Kasa adresi">
+        <div class="lanRow"><input id="lanKey" type="password" spellcheck="false" autocomplete="off" placeholder="Özel kayıt anahtarı" aria-label="Kayıt anahtarı"><button id="lanReveal">Göster</button></div>
+        <div class="lanRow"><button id="lanPush">Yedekle</button><button id="lanPull">Geri yükle</button><button id="lanErase">Yedeği sil</button></div>
+        <div class="lanRow"><button id="lanClear">Yerel profili sil</button><button id="lanBack">Geri dön</button></div>
+      </div>
+      <button id="lanCity" hidden>Şehre dön</button><p role="status" id="lanStatus"></p>
+    </dialog>
+    <dialog id="lanTuning" aria-labelledby="lanTuningTitle">
+      <header><h2 id="lanTuningTitle">Yarış ayarları</h2><button data-close aria-label="Vazgeç">×</button></header>
+      <div id="lanTracks" aria-label="Pist"></div>
+      <div id="lanConditions">
+        <div class="lanRow"><label for="lanRivals">Rakip <output id="lanAmount"></output></label><span id="lanCars"></span></div>
+        <div id="lanStep"><button aria-label="Rakip azalt">−</button><input type="range" id="lanRivals" min="0"><button aria-label="Rakip artır">+</button></div>
+        <div id="lanSky" class="switches" aria-label="Hava"></div>
+        <div id="lanHours" class="switches" aria-label="Saat"></div>
+        <small>Değişiklikten sonra sürücüler yeniden hazır olmalı.</small>
+        <button id="lanApply" class="go">Odaya uygula</button>
+      </div>
+    </dialog>
+    <dialog id="rules" aria-labelledby="ruleTitle">
+      <header><h2 id="ruleTitle"></h2><button data-close aria-label="Kapat">×</button></header>
+      <div id="ruleType" class="switches"><button id="ruleLaps">Tur</button><button id="ruleTime">Süre</button></div>
+      <div class="ruleAdjust"><button id="ruleLess" aria-label="Azalt">−</button><output id="ruleValue"></output><button id="ruleMore" aria-label="Artır">+</button></div>
+      <input id="ruleRange" type="range" aria-label="Tur veya süre">
+      <p id="ruleHint"></p><button class="go" id="ruleDone">Seç</button>
+    </dialog>
+    <div id="lanFinish" role="status" hidden>
+      <div><small>WI-FI &nbsp; / &nbsp; FİNİŞ</small><h2 id="finishTitle"></h2>
+      <div id="finishBoard"></div><p id="finishWait"></p></div>
+    </div>
+    <dialog id="events" aria-labelledby="eventTitle">
+      <header><h2 id="eventTitle">Pist ve mod</h2><button id="editFormat"></button><button aria-label="Kapat" data-close>×</button></header>
+      <div class="choices" id="eventChoices"></div>
+      <div class="choices" id="routes"></div>
+      <div id="careerList"></div>
+      <div id="eventOptions">
+      <div id="tourSetup">
+        <div class="switches" id="obstacles" aria-label="Engeller"><button>Engelsiz</button><button>Slalom</button><button>Bariyer</button></div>
+        <label class="check" hidden><input type="checkbox" id="apron"> Apron</label>
+        <div class="carCount"><label class="check"><input type="checkbox" id="traffic"> Trafik</label><input id="density" type="range" min="1" max="8" step="1" aria-label="Trafik"><output for="density"></output></div>
+        <button id="openSky"><svg aria-hidden="true"><use href="#cloud"/></svg> Hava ve saat ›</button>
+      </div>
+      <div id="raceSetup" hidden>
+        <button id="chooseGrid">Rakipler</button>
+        <label class="check"><input id="adaptRace" type="checkbox"> Dinamik zorluk</label>
+      </div>
+      <p id="objective"></p>
+      <button class="go" id="eventDone">Uygula</button>
+      </div>
+    </dialog>
+    <dialog id="drivers" aria-labelledby="driverTitle">
+      <header><h2 id="driverTitle">Rakip tarzı</h2><button aria-label="Geri" data-close>×</button></header>
+      <div id="driverList" class="switches"></div>
+      <label class="carCount">Rakip sayısı <input id="gridSize" type="range" min="1" max="6" step="1" aria-label="Rakip sayısı"><output for="gridSize"></output></label>
+      <p id="driverHint"></p>
+      <p>Dinamik zorluk açıksa rakipler takip mesafesine göre viraj hızını ve fren noktasını ayarlar.</p>
+      <button class="go" data-close>Geri dön</button>
+    </dialog>
+    <dialog id="trackSale">
+      <h2 id="trackName"></h2>
+      <p id="trackBalance"></p>
+      <button id="trackCancel">Vazgeç</button>
+      <button id="trackBuy" class="go">Satın al</button>
+    </dialog>
+    <dialog id="steering" aria-labelledby="steerTitle">
+      <header><h2 id="steerTitle">DİREKSİYON</h2><button id="padToggle" aria-controls="pads"></button><button id="editControls">Tuş düzeni</button><button id="resetSteer">Sıfırla</button></header>
+      <div class="switches" id="steerTypes">
+        <button>Kaydır</button><button>Çark</button><button>Oklar</button><button>Eğim</button><button>Joystick</button>
+      </div>
+      <div class="tune">
+        <div>
+          <small>TEPKİ EĞRİSİ</small>
+          <div class="switches" id="response"><button>Hassas</button><button>Doğrusal</button><button>Sport</button></div>
+          <label>Hassasiyet<input type="range" min="50" max="175" step="5" id="sensitivity"><b id="sValue"></b></label>
+          <label>Ölü bölge<input type="range" min="0" max="15" id="dead"><b id="deadValue"></b></label>
+          <label>Boyut<input type="range" min="80" max="120" step="5" id="padSize"><b id="sizeValue"></b></label>
+        </div>
+        <div id="testRig">
+          <small>CANLI TEST</small><output id="testAngle">0°</output>
+          <div id="testPad"></div><div id="travel"><i></i></div>
+        </div>
+      </div>
+      <p id="steerHint"></p>
+      <footer><label class="check"><input id="haptics" type="checkbox"> Titreşim</label>
+        <label class="check"><input id="classic" type="checkbox"> Klasik fizik</label>
+        <button class="go" data-close>Tamam</button></footer>
+    </dialog>
+    <dialog id="padSetup" aria-label="Tuş düzeni">
+      <header>
+        <button id="discard">İptal</button>
+        <button id="layoutTab" aria-pressed="true">Yerleşim</button>
+        <button id="keysTab">Tuşlar ve sürüş</button>
+        <button id="resetLayout">Sıfırla</button>
+        <button id="applyLayout">Kaydet</button>
+      </header>
+      <div id="padTools">
+        <button id="mirror">Aynala</button>
+        <label><span id="padName"></span><input id="zoomPad" type="range" min="75" max="135" step="5"><b id="padValue"></b></label>
+        <button id="tryPads">Dene</button>
+      </div>
+      <div id="layoutHint" role="status"></div>
+      <div id="keyTools" hidden>
+        <label>Çark sınırı <input type="range" min="70" max="165" step="5" id="lockAngle"><b id="lockValue"></b></label>
+        <label><input type="checkbox" id="stickGas">Joystick ile gaz ve fren</label>
+        <label><input type="checkbox" id="startCount">Kalkış sayımı</label>
+        <div id="bindings"></div>
+        <p id="keyHint"></p>
+      </div>
+    </dialog>
+    <dialog id="plateForm">
+      <form id="plateSave">
+        <header><h2>Özel plaka</h2><button type="button" data-close aria-label="Kapat">×</button></header>
+        <label>En fazla 10 karakter · A–Z ve 0–9
+        <input id="plate" maxlength="10" autocomplete="off" pattern="[A-Za-z0-9 ]+" required></label>
+        <button class="go">Kaydet</button>
+      </form>
+    </dialog>
+    <dialog id="redeem">
+      <header><h2>Garaj kodu</h2><button data-close aria-label="Kapat">×</button></header>
+      <form><input id="bonusCode" aria-label="Garaj kodu" placeholder="Kodu gir" maxlength="24" autocomplete="off" required>
+      <p id="bonusResult" role="status">Yalnızca bu cihazın garaj bakiyesi değişir.</p>
+      <button class="go">Uygula</button></form>
+    </dialog>
+    <section id="garage">
+      <button id="leaveGarage">‹ Menü</button>
+      <div id="turntable" aria-label="Aracı döndür"></div>
+      <div id="carTitle">
+        <button id="prevCar" aria-label="Önceki araç">‹</button>
+        <div><small id="type"></small><strong id="model"></strong></div>
+        <button id="nextCar" aria-label="Sonraki araç">›</button>
+      </div>
+      <button id="editPlate" aria-haspopup="dialog"></button>
+      <aside>
+        <div class="balance"><b>GARAJ</b><button id="bonus">Kod gir</button><span id="funds"></span></div>
+        <div id="meters"></div>
+        <div id="sections" class="switches">
+          <button>Gövde</button><button>Donanım</button><button>Performans</button>
+        </div>
+        <div id="options"></div>
+        <button id="buy" class="go"></button>
+      </aside>
+    </section>
+    <section id="film">
+      <div id="reelTop">
+        <strong><svg><use href="#gv-mark"/></svg> TEKRAR</strong><span id="clipTitle"></span><button id="exitFilm">Kapat ×</button>
+      </div>
+      <div id="reelBar">
+        <input type="range" min="0" max="1000" value="0" id="scrub" aria-label="Zaman" />
+        <button id="hold">Duraklat</button><button id="slow">0,5×</button><button id="shot">Otomatik</button>
+        <button id="export">Video kaydet</button><span id="videoStatus"></span>
+      </div>
+    </section>
+    <dialog id="landscape" aria-labelledby="landTitle">
+      <h2 id="landTitle">Hava ve saat</h2>
+      <div>
+      <div class="switches" id="hours"><button>Gece</button><button>Sabah</button><button>Öğle</button><button>Gün batımı</button></div>
+      <label for="exposure">Işık şiddeti <b id="exposureValue"></b></label>
+      <input type="range" id="exposure" min="45" max="145" step="5">
+      <p id="viewNote">Gece manzarası</p>
+      <div class="switches" id="views">
+        <button>Neon Kent</button><button>Boğaz</button><button>Kuzey Koyu</button><button>Alacakaranlık</button>
+      </div>
+      </div>
+      <div>
+      <p>Hava durumu</p>
+      <div class="switches" id="seasons">
+        <button>Açık</button><button>Yağmur</button><button>Sis</button><button>Kar</button><button>Sağanak</button><button>Fırtına</button><button>Çisenti</button><button>Değişken</button><button>Buzlanma</button>
+      </div>
+      </div>
+      <button class="go" data-close>Tamam</button>
+    </dialog>
+    <dialog id="radio" aria-labelledby="radioTitle">
+      <h2 id="radioTitle">GECE RADYO</h2>
+      <div id="songs">
+        <button disabled>İstasyon dahil değil</button>
+        <button disabled>İstasyon dahil değil</button>
+        <button disabled>İstasyon dahil değil</button>
+        <button>Müzik kapalı</button>
+        <button disabled>İstasyon dahil değil</button>
+        <button disabled>İstasyon dahil değil</button>
+        <button>Kendi müziğim <small>Dosya seç ve izin ver</small></button>
+      </div>
+      <input id="musicFile" type="file" accept="audio/*" hidden>
+      <div id="musicStatus" role="status"></div>
+      <button class="go" data-close>Tamam</button>
+    </dialog>
+    <dialog id="graphics" aria-labelledby="graphics-title">
+      <div class="graphics-head">
+        <h2 id="graphics-title">AYARLAR</h2>
+        <button id="done" data-close aria-label="Ayarları kapat"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div class="graphics-grid">
+      <nav id="categories" aria-label="Ayar kategorileri">
+        <button aria-controls="visualPanel" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 5h20v13H2zM8 21h8M12 18v3"/></svg>Görüntü</button>
+        <button aria-controls="fpsPanel" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3zM12 15l5-6"/></svg>Performans</button>
+        <button aria-controls="drivePanel" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 5v14M12 5v14M19 5v7H5"/></svg>Sürüş</button>
+        <button id="controls"><svg><use href="#wheel-icon"/></svg>Kontroller</button>
+        <button id="weather"><svg><use href="#cloud"/></svg>Hava ve saat</button>
+        <button id="music"><svg><use href="#song"/></svg>Müzik</button>
+      </nav>
+      <div id="drivePanel" hidden>
+        <div id="driveTabs" class="switches"><button>Araç</button><button>Yardımlar</button><button>Kumanda</button><button>Nitro</button></div>
+        <section><small>SÜRÜŞ FİZİĞİ</small>
+        <div class="switches" id="physicsMode"><button>Arcade</button><button>Sport</button><button>Simülasyon</button><button>Özel</button></div>
+        <label class="tuneLine" id="customDrive" hidden>Mekanik etki<input type="range" min="0" max="100" step="5" id="realism"><b id="realValue"></b></label>
+        <p id="physicsHint"></p>
+        <small>ŞANZIMAN</small>
+        <div class="switches" id="gearbox"><button>Otomatik</button><button>Manuel</button></div>
+        </section>
+        <section hidden>
+        <label class="check"><input type="checkbox" id="abs"> ABS · Kilitlenme önleme</label>
+        <label class="check"><input type="checkbox" id="tcs"> TCS · Patinaj kontrolü</label>
+        <label class="check"><input type="checkbox" id="esp"> ESP · Denge kontrolü</label>
+        <label class="check"><input type="checkbox" id="pedals"> Analog pedallar · Azaltmak için aşağı kaydır</label>
+        <p id="gearHint"></p></section>
+        <section hidden><small>PEDAL EĞRİSİ</small>
+        <div class="switches" id="pedalCurve"><button>Yumuşak</button><button>Doğrusal</button><button>Keskin</button></div>
+        <label class="tuneLine">Tuş görünürlüğü<input type="range" min="25" max="100" step="5" id="padAlpha"><b id="alphaValue"></b></label>
+        <small>TUŞ DÜZENİ</small><div class="switches" id="padBank"><button>Düzen 1</button><button>Düzen 2</button><button>Düzen 3</button></div>
+        <p>Konumları Kontroller → Tuş düzeni bölümünde kaydet.</p></section>
+        <section hidden><small>NİTRO &nbsp; / &nbsp; N · KUMANDADA X</small>
+        <p>Gaz verirken yıldırıma dokun. Sarı aralıkta tekrar dokunursan tam isabet, erken veya geç dokunursan kısa patlama alırsın. Dolu depoda tek dokunuş en güçlü itişi verir.</p>
+        <p>Drift çıkışı, rampa inişi, doğru vites, temiz sektör, yakın geçiş ve hava koridoruyla depoyu doldur. Arka arkaya yaparak bonusu katla.</p>
+        <p id="padGuide">Kumanda · Sol çubuk yön, RT gaz, LT fren, A el freni, LB/RB vites, Y kamera, Start duraklat.</p></section>
+      </div>
+      <div id="visualPanel"><small>GRAFİK KALİTESİ</small>
+      <div class="switches">
+        <button id="auto">Otomatik</button><button id="eco">Eko</button><button id="low">Düşük</button><button id="medium">Orta</button>
+        <button id="high">Yüksek</button><button id="ultra">Ultra</button><button id="custom">Özel</button>
+      </div>
+      <div id="customBudget" hidden>
+        <label for="pixelBudget">Çözünürlük <b id="pixelValue"></b></label>
+        <input id="pixelBudget" type="range" min="50" max="100" step="5">
+        <small>EFEKTLER</small><div id="effectsBudget" class="switches"><button>Düşük</button><button>Orta</button><button>Yüksek</button><button>Ultra</button></div>
+        <small>YANSIMA</small><div id="mirrorBudget" class="switches"><button>Düşük</button><button>Orta</button><button>Yüksek</button><button>Ultra</button></div>
+      </div>
+      <p id="qualityHint"></p>
+      <div class="row"><label for="glow">Neon parlaması</label>
+        <button id="glow" role="switch" aria-label="Neon parlaması"></button></div>
+      <label for="shine">Islak zemin <b id="shineValue"></b></label>
+      <input id="shine" type="range" min="20" max="140" step="10">
+      <label class="check"><input type="checkbox" id="cinema"> Sinematik renkler</label>
+      <label class="check"><input type="checkbox" id="motion"> Hız ve sıcak hava efektleri</label>
+      </div><div id="fpsPanel" hidden><small>KARE SINIRI · FPS</small>
+      <div id="limits" class="switches">
+        <button>30</button><button>60</button><button>90</button><button>120</button><button>144</button>
+      </div>
+      <label class="check"><input type="checkbox" id="adaptive"> Otomatik çözünürlük</label>
+      <label class="check" id="showStats"><input type="checkbox" id="meter" /> FPS ve kare süresi</label>
+      <output id="lastLap"></output></div></div>
+    </dialog>
+    <section class="modal" id="portrait">
+      <svg><use href="#expand" /></svg>Telefonu yatay çevir
+    </section>
+    <div id="context" hidden>Grafik bağlantısı kesildi. Yeniden bağlanılıyor…</div>
+    <script type="module" crossorigin>@@game.js@@</script>
+  </body>
+</html>
+
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->

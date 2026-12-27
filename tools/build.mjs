@@ -1,0 +1,11 @@
+import { readFileSync as read, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+const source=name=>read("src/"+name,"utf8");
+const code=readdirSync("src").filter(x=>x.endsWith(".js")).sort().map(source).join("\n;\n");
+const template=source("index.html").replace("@@game.js@@",()=>code).replace("@@game.css@@",()=>["game.css","interface.css"].map(source).join("\n"));
+const allowed=new Set(["drive.wasm","payout.wasm","wheels-scalar.wasm","wheels-simd.wasm"]);
+const notices=[read('LICENSE','utf8'),read('THIRD_PARTY_NOTICES.md','utf8')].join('\n\n').replaceAll('--','- -');
+const withNotices=template.replace('<!doctype html>',()=>`<!doctype html>\n<!--\n${notices}\n-->`);
+const html=withNotices.replace(/@@([a-z0-9.-]+)@@/g,(_,file)=>{if(!allowed.has(file))throw Error("Unreviewed asset: "+file);return read("assets/"+file).toString("base64");});
+if(html.includes("@@")||html.match(/<\/script>/gi).length!==1)throw Error("Invalid package");
+mkdirSync("dist/web",{recursive:true});writeFileSync("dist/web/index.html",html);writeFileSync("dist/Gece-Viraji-OSS-3D.html",html);
+console.log("Built single-file 3D edition:",Buffer.byteLength(html),"bytes");

@@ -1,0 +1,656 @@
+/* Gece Virajı GT — pit wall, timing board and racing controls */
+:root {
+  --ink:#0a0d12;
+  --paper:#f6f7f1;
+  --slate:#212833;
+  --silver:#c1c8d1;
+  --rule:1px solid #d3e1ff32;
+  --cut:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+  --grid:repeating-conic-gradient(currentColor 0 25%,transparent 0 50%) 0 0 / 1em 1em;
+  --inset:max(4.3vw,env(safe-area-inset-left));
+  --roof:max(3.6vh,env(safe-area-inset-top));
+  --foot:clamp(56px,14.5vh,106px);
+  --safe:max(.6vh,env(safe-area-inset-bottom));
+}
+body {color:var(--paper);background:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible {
+  outline:2px solid var(--paper);outline-offset:-3px;
+}
+button svg {flex-shrink:0;pointer-events:none}
+#boot {
+  background:repeating-linear-gradient(116deg,transparent 0 6vw,#ffffff05 6vw 6.08vw),
+             radial-gradient(ellipse at 25% 70%,#243139,#080b11 65%);
+}
+#boot .bootMark {color:var(--ice);width:16vh;height:7.5vh;margin-bottom:3vh}
+#boot .trackline {background:var(--slate);height:7px}
+#boot .trackline:before {background:var(--ice)}
+#boot i {color:var(--paper)}
+#menu {
+  background:
+    linear-gradient(90deg,#080b11fc 0%,#070c12ed 16%,#090f18b0 32%,transparent 55%),
+    linear-gradient(#090d15c9,transparent 30%,transparent 63%,#06090e94 84%,#070a0eea);
+}
+#menu::before {
+  position:absolute;inset:0;content:"";pointer-events:none;
+  background:radial-gradient(#cad6d81a .85px,transparent 1px) 0 0 / 5px 5px;
+  mask-image:linear-gradient(118deg,black,transparent 42%);
+}
+.wordmark {
+  position:absolute;top:var(--roof);left:var(--inset);
+  display:flex;align-items:center;margin:0;white-space:nowrap;
+  height:clamp(44px,7.4vh,70px);
+  font:italic 900 min(5.25vh,4.3vw)/1 "Barlow Condensed",sans-serif;
+}
+.wordmark svg {width:1.92em;height:1em;color:var(--ice);margin-right:.31em}
+.wordmark em {font-size:.66em;padding:.07em .27em .13em;color:var(--ink);background:var(--ice);transform:skew(-10deg);margin:.1em 0 0 .38em}
+#tools {top:var(--roof);align-items:center;gap:clamp(4px,.65vw,12px)}
+#tools button,#tools #settings {
+  color:white;border:var(--rule);border-radius:2px;background:#0a0e16d9;
+  height:clamp(44px,7.4vh,70px);width:clamp(44px,7.4vh,70px);
+}
+#tools #settings {width:auto;gap:.5em;padding:0 .95em}
+#tools button:is(:active,:hover),#profiles button:hover {background:var(--ice);color:var(--ink)}
+#wallet {display:flex;align-items:center;gap:1em;margin-right:1vw;font-variant-numeric:tabular-nums;white-space:nowrap}
+#levelTag {color:#e1e7ec}
+#fundsTag {color:var(--ice);font:var(--race);font-size:1.42em;padding-left:.78em;border-left:var(--rule)}
+body:not([data-mode="menu"]) #wallet {display:none}
+.intro {
+  position:absolute;left:var(--inset);top:48%;transform:translateY(-50%);
+  width:clamp(240px, min(34vw,63vh),560px);
+}
+#eventBtn {width:100%;display:block;text-align:left}
+.modeTitle {
+  display:flex;align-items:flex-end;gap:1.4vh;position:relative;
+  padding:0 1.7vh 3.1vh 0;
+}
+#modeTitle {
+  font:italic 900 min(21vh,11vw)/.93 "Barlow Condensed",sans-serif;
+  text-transform:uppercase;transform:skew(-5deg);white-space:nowrap;
+  text-shadow:.035em .045em #080a0d;
+}
+#modeTitle[data-long="1"] {font-size:min(17vh,8.9vw)}
+.modeTitle i {
+  flex:1;transform:skew(-18deg);height:8vh;margin:0 0 1.1vh 1vh;
+  color:var(--ice);background:var(--grid);font-size:4vh;
+  mask-image:linear-gradient(90deg,black 25%,transparent 100%);
+}
+.trackSelect {
+  display:flex;align-items:center;gap:1em;width:100%;position:relative;
+  min-height:clamp(50px,12.5vh,108px);padding:.45em 1.12em .45em .7em;
+  border-left:4px solid var(--ice);background:linear-gradient(108deg,#303c49ed,#181f2add);
+  box-shadow:inset 0 1px #d5eeff30;clip-path:var(--cut);
+}
+#circuit {width:20%;display:flex;justify-content:center;color:var(--ice)}
+#circuit svg {width:100%;height:clamp(35px,9.5vh,83px)}
+#circuit polygon {stroke-width:2}
+#circuit circle {fill:white}
+.routeText {border-left:var(--rule);padding-left:1em;display:grid;gap:.3vh}
+.routeText small {font-size:clamp(10px,1.8vh,16px);color:var(--silver)}
+#place {font:var(--race);font-size:min(4.25vh,2.35vw);text-transform:uppercase;line-height:1.08}
+.more {margin-left:auto;color:var(--ice)}
+#eventBtn:hover .trackSelect {background:#354250}
+#myRecords {margin:0;width:100%;min-height:clamp(40px,9.8vh,90px);gap:.56em;justify-content:flex-start;font-size:clamp(11px,2vh,20px);letter-spacing:.04em;color:#e1e6ea}
+#myRecords svg {color:var(--ice);width:1.25em}
+#myRecords .divider {border-left:var(--rule);height:1em;margin:0 .42em}
+#myRecords span:last-child {font-size:1.6em;color:var(--ice)}
+#myRecords:hover {color:var(--ice)}
+#start {
+  margin-top:1.1vh;position:relative;overflow:hidden;
+  width:100%;height:clamp(46px,11.4vh,100px);
+  font-size:clamp(24px,5.3vh,48px);gap:.5em;padding:0 .88em;
+  background:var(--ice);color:#101410;
+  clip-path:polygon(0 0,100% 0,100% 66%,94% 100%,0 100%);
+}
+#start svg:last-child {margin-left:auto}
+#start:after {position:absolute;content:"";right:22%;height:100%;width:13%;background:repeating-linear-gradient(115deg,transparent 0 .19em,#0b140e35 .19em .32em)}
+#start:hover {background:white}
+#nav,#profiles {display:flex;position:absolute;align-items:center;bottom:0;height:calc(var(--foot) + var(--safe));padding-bottom:var(--safe);border-top:var(--rule)}
+#nav {left:0;right:0;background:#090d14e8;padding-left:var(--inset);gap:clamp(16px,3.3vw,78px)}
+#nav button {
+  position:static;display:flex;gap:.56em;font:var(--race);font-size:clamp(16px,min(4.2vh,2.55vw),40px);
+  text-transform:uppercase;min-height:44px;text-align:left;line-height:1.1;
+}
+#nav svg {width:1.32em;height:1.32em;color:#dfe4ec;stroke-width:1.65}
+#nav button:hover,#nav button:hover svg,#nav #garageBtn svg {color:var(--ice)}
+#nav #bestFilm:disabled {display:none}
+#currentCar {display:block;color:var(--silver);font:600 clamp(10px,1.9vh,18px) Barlow,sans-serif;letter-spacing:.025em;text-transform:none}
+#profiles {right:var(--right);text-align:center;gap:.4vw}
+#profiles #profilePicker {min-width:min(14vw,23vh);display:grid;gap:2px}
+#profiles small {color:var(--silver);font-size:clamp(9px,1.86vh,16px)}
+#profile {font:var(--race);line-height:1.05;font-size:clamp(16px,4vh,40px);text-transform:uppercase}
+#profiles button {border:var(--rule);background:#19212a;color:var(--ice);min-height:44px}
+@media(max-width:760px) {
+  #tools #settings {font-size:0;width:44px;padding:0}
+  #settings svg {width:19px;height:19px}
+  #wallet #levelTag {display:none}
+  #fundsTag {border:0;padding:0}
+  #nav {gap:2.4vw}
+  #nav button {gap:.28em;font-size:15px}
+  #nav #bestFilm svg {display:none}
+}
+@media(max-width:620px) {
+  #nav button {flex-direction:column;font-size:13px;text-align:center}
+  #nav #currentCar,#wallet #levelTag {display:none}
+  #profiles #profilePicker {min-width:80px}
+  #tools #settings {font-size:0;padding:0;width:44px}
+  #settings svg {width:19px;height:19px}
+  .intro {width:43vw}
+  #place {font-size:3vw}
+}
+@media(max-height:360px){
+  .intro {top:49%}
+  #modeTitle {font-size:17vh}
+  #modeTitle[data-long="1"] {font-size:14vh}
+  .modeTitle {padding-bottom:2.4vh}
+  #start {margin-top:0}
+}
+
+
+#profiles {z-index:1}
+#myRecords {white-space:normal;text-align:left}
+#myRecords b {white-space:nowrap}
+#myRecords strong {font-weight:600}
+@media(max-height:380px){#myRecords {font-size:11px;gap:.36em}}
+/* Timing sheets. Keep dialog presentation separate from the live world. */
+dialog[open],#garage aside,#lanFinish>div {
+  --sheet: #11171f;
+  background:linear-gradient(104deg,#1b232d 0%,var(--sheet) 60%);
+  border:var(--rule);border-radius:3px;
+  box-shadow:0 12px 56px #010309ad;
+  color:var(--paper);
+}
+body dialog[open]:not(#padSetup) {
+  background:linear-gradient(107deg,#1b232d,#10151d 66%);
+  border:var(--rule);border-top:3px solid var(--ice);border-radius:3px;
+  max-height:calc(96dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#67737c var(--ink);
+  max-width:calc(96vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+  animation:none
+}
+dialog::backdrop {background:#04060ac9}
+body dialog[open] h2, #events[open] header h2, #plateForm[open] h2 {
+  font:var(--race);font-size:clamp(21px,6vh,40px);line-height:1.05;
+  text-transform:uppercase;letter-spacing:.015em
+}
+body dialog[open] header h2 {margin:0}
+body dialog[open] header button[data-close],#done,#lanPanel #lanExit,#atlas #cityClose {
+  width:clamp(36px,9vh,48px);height:clamp(36px,9vh,48px);
+  border:var(--rule);background:#ffffff0b;border-radius:1px;padding:0;color:white;
+}
+dialog[open] [aria-pressed],dialog[open] button:not(.go),#garage button,#film button,
+#lanPanel input,#cityChart,#transfer .lanRow>*,#lanRoster>div,#customBudget,#drivers .carCount {
+  border-radius:3px
+}
+body dialog[open] :is(.switches,.choices,#careerList) button:not([aria-pressed="true"]):not(.selected),
+#sections button,#options .parts button,#options .field button,#garage #bonus,
+#padSetup :is(header,#padTools) button,#atlas button,#citySaves button,#lanPanel button {
+  background:#242c36;color:#e1e6ec;border:var(--rule);border-radius:2px;
+}
+body dialog[open] :is(.switches,.choices) button[aria-pressed=true],
+#events #careerList button.selected,#garage #sections button[aria-pressed=true],
+#padSetup header button[aria-pressed=true],#padTools button[aria-pressed=true],
+#options .parts button[aria-pressed=true],#radio #songs button[aria-pressed=true] {
+  background:#333c34;color:var(--ice);border:1px solid #c5ed5b85;
+  border-radius:2px;box-shadow:inset 0 -3px var(--ice);
+}
+#graphics #categories button {border-radius:0;padding-left:.85em;color:#c9d1db}
+#graphics #categories button[aria-pressed=true] {
+  background:linear-gradient(90deg,#dbff4128,transparent);color:var(--ice);
+  box-shadow:inset 4px 0 var(--ice)
+}
+#graphics #categories button:hover {color:white}
+#graphics .switches {background:none;padding:0;gap:4px}
+.graphics-grid {grid-template-columns:28% minmax(0,1fr);gap:3%}
+#graphics #glow[aria-checked=true],body dialog input[type=checkbox]:checked {background-color:var(--ice)}
+#graphics small,#lanPanel small,#atlas small,#lanFinish small {color:var(--ice)}
+dialog[open] p,#lanPanel p,#atlas p,#qualityHint {color:#c4ccd6}
+body dialog[open] button.go, #events[open] #eventDone,#steering[open] footer .go,#atlas #explore,#lanPanel .lanPrimary,#padSetup header #applyLayout,
+#garage #buy,#overlay #again {
+  color:var(--ink);background:var(--ice);border:0;border-radius:1px;
+  clip-path:var(--cut);font:var(--race);font-size:clamp(17px,3.7vh,27px);
+  text-transform:uppercase;line-height:1.06;
+  padding:.38em 1.16em;letter-spacing:.03em;
+}
+#padSetup header #applyLayout {padding:.3em .76em}
+#padSetup {border:0;border-radius:0}
+#padSetup header {background:var(--ink)}
+#padSetup #pads>.picked {outline-color:var(--ice)}
+body dialog[open] :is(input,textarea,button):focus-visible,
+#garage button:focus-visible {outline:2px solid white;outline-offset:-2px}
+body dialog[open] button.go:focus-visible,#start:focus-visible {outline-color:var(--ink);outline-offset:-4px}
+@media(hover:hover){
+  dialog button:hover:not(:disabled),#garage button:hover:not(:disabled),#overlay button:hover:not(:disabled),#film button:hover {filter:brightness(1.22)}
+}
+body dialog button:disabled {opacity:.52}
+#lanPanel #lanCount,#lanPanel #lanStyle,#atlas #visit,#drivers #driverHint,#events #editFormat,
+#landscape #exposureValue,#editControls,#showStats,#testAngle,.carCount output {color:var(--ice)}
+body dialog .carCount input,#lanPanel #lanBots {accent-color:var(--ice)}
+body dialog input::placeholder {color:#abb4c2;opacity:1}
+#radio #songs button {border-radius:0;border:0;border-bottom:var(--rule);border-left:3px solid transparent;background:#232a33}
+#radio #songs button small {color:var(--silver)}
+#radio #songs button[aria-pressed=true] {border-left-color:var(--ice)}
+#editControls,#rules .ruleAdjust button,#atlas #visit {border:var(--rule);background:var(--slate)}
+#atlas #visit {border-color:#d4ff566b}
+#atlas #stops button[aria-pressed=true] {color:white;border-color:var(--pin);box-shadow:inset 3px 0 var(--pin)}
+#atlas #seasonProgress {accent-color:var(--ice)}
+#atlas #liveStop,#atlas #cityBackup {background:var(--ink);border:var(--rule)}
+#atlas #liveStop {color:var(--ice)}
+#citySaves #loadSave,#citySaves #keepSave {color:var(--ice)}
+#boardRows>div:nth-child(odd) {background:#ffffff07}
+#saveText,#transfer .lanRow>* {background:#202833}
+#lanPanel {width:min(96vw,900px);font-size:clamp(12px,2.5vh,17px)}
+#lanPanel .lanCols {gap:1.2em}
+#lanPanel .lanCols section {
+  border:0;border-top:var(--rule);border-radius:0;
+  padding:.62em .55em;background:#ffffff05;gap:.6em
+}
+#lanPanel h3 {display:flex;gap:.48em;align-items:center;margin:0;font:var(--race);font-size:1.42em;text-transform:uppercase}
+#lanPanel h3 svg {width:1.1em;color:var(--ice)}
+#lanPanel input:not([type=checkbox]):not([type=range]) {background:#080c12;border:var(--rule);border-radius:1px}
+#lanPanel #lanFormat {border:var(--rule);border-radius:2px;color:var(--ice)}
+#lanPanel #lanStatus {color:#e0e5ec}
+#lanPanel :is(#lanErase,#lanClear,.kick),#finishBoard .kick {color:#ffac94;background:#412321}
+#lanPanel #lanRoom {font-size:1.14em;color:var(--ice);font-variant-numeric:tabular-nums}
+#lanRoster>div,#finishBoard>div {background:#202832}
+@media(max-height:520px){
+  #lanPanel {padding:2vh 2.5vw}
+  #lanPanel .lanCols {gap:1em}
+  #lanPanel .lanCols section {padding:.45em;gap:1vh}
+  #lanPanel .lanRow {margin:.38em 0}
+  #lanPanel small {display:none}
+  #lanPanel .lanPrimary {min-height:35px}
+  #lanPanel #lanRoute {font-size:.95em}
+}
+/* A single decision at a time. Format and start grid only appear when relevant. */
+#events[open] {
+  display:grid;width:min(96vw,1100px);
+  padding:clamp(9px,2.65vh,24px);
+  grid-template-columns:minmax(0,1fr) minmax(228px,29%);
+  grid-template-rows:auto auto minmax(min-content,1fr);
+  gap:clamp(6px,1.65vh,15px) clamp(10px,1.55vw,26px)
+}
+#events header,#events #eventChoices {grid-column:1/-1;margin:0}
+#events #routes:not([hidden]),#events #careerList:not([hidden]) {gap:clamp(5px,1vh,12px);margin:0}
+#events #careerList:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#events[open] #routes,#lanTuning[open] #lanTracks) button[aria-pressed] {
+  --veil:linear-gradient(0deg,#06090dfc,#0a1016a3 48%,#0a0c1060 90%);
+  background:var(--veil),var(--scenery);
+  border:1px solid #b9cad244;box-shadow:none;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  min-height:clamp(61px,19.8vh,133px);padding:.45em .65em;
+  text-shadow:0 1px 3px black;gap:3px;
+  color:white;line-height:1.05;font-size:clamp(12px,min(2.85vh,1.7vw),19px);
+}
+:is(#events[open] #routes,#lanTuning[open] #lanTracks) button[aria-pressed=true] {
+  color:var(--ice);border-color:var(--ice);box-shadow:inset 0 0 0 1px var(--ice);
+}
+:is(#events #routes,#lanTracks) svg {
+  width:clamp(24px,7vh,60px);height:clamp(22px,8vh,65px);
+  color:inherit;filter:drop-shadow(0 1px 2px black)
+}
+:is(#events #routes,#lanTracks) circle {fill:var(--ice)}
+#eventOptions {display:flex;flex-direction:column;justify-content:space-between;gap:1.25vh;padding-left:1.4vw;border-left:var(--rule)}
+#events #tourSetup,#events #raceSetup {display:grid;align-items:center;gap:1.15vh;margin:0}
+#events #obstacles {display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:3px}
+#events #obstacles button {padding:0 .18em;font-size:.94em}
+#events #tourSetup .carCount {justify-content:space-between}
+#events #density {flex:1}
+#events #openSky,#events #chooseGrid {background:var(--slate);border:var(--rule);border-radius:2px;justify-content:space-between;padding:0 .6em;color:var(--paper)}
+#events #openSky svg {margin-right:.55em;color:var(--ice)}
+#events #eventDone {width:100%;margin:auto 0 0;min-height:clamp(36px,10vh,60px)}
+#events #objective {font-size:.98em;margin:0}
+#events header #editFormat {border:var(--rule);background:#252f38;border-radius:1px}
+#events header button[data-close] {margin-left:auto}
+#events #editFormat:not([hidden])+button {margin-left:0}
+@media(max-height:380px) {
+  #events[open] {padding:7px 10px;gap:5px 9px;font-size:12px;grid-template-columns:minmax(0,1fr) 210px}
+  #events header button[data-close] {height:32px}
+  #events #eventChoices button {min-height:30px}
+  #events #tourSetup,#events #raceSetup,#eventOptions {gap:3px}
+  #events #tourSetup button,#events #chooseGrid {min-height:31px}
+  :is(#events[open] #routes,#lanTuning[open] #lanTracks) button[aria-pressed] {padding:.37em}
+}
+@media(max-width:720px){
+  #events[open] {grid-template-columns:minmax(0,1fr) 208px}
+  :is(#events[open] #routes,#lanTuning[open] #lanTracks) button[aria-pressed] {padding:.34em}
+}
+
+
+/* On the road, do not shift the pedal hit areas or the player's calibrated controls. */
+#hud {
+  --hud-top:max(3.6vh,env(safe-area-inset-top));
+  --hud-row:clamp(44px,10.7vh,86px);
+  --back:rgba(8,12,17,.86);
+  --hud-base:max(2.2vh,env(safe-area-inset-bottom));
+  background:linear-gradient(#06080e80,transparent 22%,transparent 78%,#03050a6b);
+  text-shadow:0 1px 2px #030912;
+  font-variant-numeric:tabular-nums;
+}
+#scoreboard {
+  top:var(--hud-top);left:var(--right);gap:0;
+  height:var(--hud-row);background:var(--back);
+  border-left:3px solid var(--ice);clip-path:var(--cut);
+}
+#scoreboard>div {
+  display:flex;flex-direction:column;justify-content:center;
+  min-width:clamp(70px,16vh,138px);padding:0 1em;
+}
+#scoreboard>div+div {border-left:var(--rule)}
+#scoreboard small {font-size:clamp(10px,1.96vh,18px);color:var(--silver);line-height:1.1}
+#scoreboard b {font-size:clamp(23px,5.8vh,48px)}
+#scoreboard #score {color:var(--ice)}
+#mission:not(:empty),body[data-city] #hud #mission {
+  left:var(--right);top:calc(var(--hud-top) + var(--hud-row) + 4px);
+  background:var(--back);border-radius:0;color:white;padding:.4em .8em;
+  max-width:38vw;line-height:1.14;border-left:3px solid #bec6d4;
+}
+#fps {top:calc(var(--hud-top) + var(--hud-row) + 8px);left:var(--right);color:white;background:var(--back);border-left-color:var(--ice)}
+#mission:not(:empty)~#fps {margin-top:2.2em}
+#map,body[data-city] #hud #map {
+  right:var(--right);top:calc(var(--hud-top) + max(44px,10vh) + 6px);
+  width:clamp(50px,15vh,132px);background:#080d14a6;
+  border-radius:2px;border:var(--rule);filter:none
+}
+#hud #viewTitle:not(:empty) {color:var(--paper);top:calc(var(--hud-top) + max(44px,10vh) + 6px);background:var(--back);padding:.3em .7em}
+#hud #viewTitle:not(:empty)+#map {margin-top:1.95em}
+#hud #speed:not([hidden]) {
+  display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr auto;
+  align-items:center;gap:0 .65em;
+  bottom:var(--hud-base);padding:.35em 1.1em .55em;
+  background:var(--back);border-top:var(--rule);clip-path:var(--cut);
+  text-align:left;font-size:clamp(11px,2.15vh,19px)
+}
+#speed strong {font-size:clamp(34px,8.4vh,82px);grid-row:1/3;text-align:right;min-width:1.35em}
+#speed>span {align-self:end;color:var(--silver);letter-spacing:.1em}
+#speed #transmission {
+  position:static;display:block;transform:none;margin:0;background:none;
+  height:auto;width:auto;align-self:start;min-width:6em
+}
+#speed #gearInfo {position:static;transform:none;background:none;padding:0;font-size:1em}
+#speed .speedTrack {
+  width:100%;height:clamp(3px,.9vh,7px);margin:3px 0 0;
+  background:#495058;grid-column:1/-1;overflow:hidden;
+  mask-image:repeating-linear-gradient(90deg,black 0 4%,transparent 4% 5%)
+}
+#speed .speedTrack i {background:var(--ice)}
+#hud #chain {top:var(--hud-top);background:var(--back);border-radius:0;box-shadow:none;clip-path:var(--cut);color:var(--ice)}
+#hud #chain small {color:var(--silver)}
+#hud #notice:not(:empty),#runway,#lanMeter,#cityToast {background:var(--back);color:var(--paper);padding:.25em .65em;border-radius:1px}
+#hud.crash #notice:not(:empty),#hud #lanMeter[data-poor=true] {color:#ffab85}
+#hud #lanTags b {background:#080d14ea;border-radius:1px;box-shadow:0 1px 3px #0009}
+#countdown[data-phase=start] {top:19%;font-size:16vh}
+#countdown[data-phase=start]:after {content:none}
+#pads button[data-control],#pads #steer {
+  border:1px solid #dbe6f988;background:#0c111dbc;
+  border-radius:9px;box-shadow:inset 0 1px #ffffff22
+}
+#pads button[data-control=gas] {background:#1a2415d6;color:var(--ice);border-color:var(--ice);box-shadow:inset 0 -4px var(--ice)}
+#pads button[data-control=hand] {color:#ffb185;border-color:#ffa778cc;background:#2c1812c9}
+#pads button[data-control].held {background:white;color:#161920;border-color:#fff}
+#pads button[data-control=gas].held {background:var(--ice);color:#141906}
+#pads button[data-control=hand].held,#pads button[data-control=brake].held {background:#ff885d;color:#211007}
+#pads #steer {background:#080c149e;border-radius:12px}
+#pads #steer i,#pads #stick i {box-shadow:none;border:2px solid var(--ice);background:#202832ea;border-radius:8px}
+#pads #steer.held i,#pads #stickZone.held i {background:var(--ice)}
+#pads #steer i:after {background:repeating-linear-gradient(90deg,var(--ice) 0 2px,transparent 2px 5px)}
+#pads #steer.held i:after {background:repeating-linear-gradient(90deg,#0b100d 0 2px,transparent 2px 5px)}
+#pads #lever {background:#0c111dd1;border-radius:8px;border:var(--rule)}
+#pads #lever span {background:#27303b;border:2px solid #99a4b1;box-shadow:none}
+#pads #lever[style*="--throw"] span {color:var(--ice);border-color:var(--ice)}
+/* Garage labels stay anchored while the preview car rotates. */
+#garage {background:linear-gradient(0deg,#070c13d9,transparent 29%),linear-gradient(#080b12a1,transparent 30%)}
+#garage aside {right:0;top:0;height:100%;width:39%;padding:3vh max(2vw,env(safe-area-inset-right)) max(3vh,env(safe-area-inset-bottom)) 2vw;border-left:var(--rule);border-radius:0}
+#garage .balance {padding-bottom:1.5vh;border-bottom:var(--rule)}
+#garage .balance b {font-size:clamp(22px,5.2vh,44px)}
+#garage #funds {color:var(--ice);font:var(--race);font-size:1.35em}
+#meters i {height:6px;background:linear-gradient(90deg,var(--ice) var(--amt),#48515c var(--amt));mask-image:repeating-linear-gradient(90deg,black 0 8%,transparent 8% 10%)}
+#garage .parts {margin:.6em 0}
+#garage #editPlate {background:#111820e6;color:white;transform:translateX(-50%);min-height:40px;left:32%}
+#garage #leaveGarage {left:var(--inset);background:#111820e6}
+#garage #carTitle {left:var(--inset);width:52%;bottom:max(4vh,env(safe-area-inset-bottom))}
+#garage #carTitle button {background:var(--ink);transform:none;border:var(--rule);color:white}
+#garage #carTitle strong {font-size:clamp(23px,min(7.2vh,4.7vw),66px)}
+#garage #type {color:var(--ice);font-size:clamp(11px,2.35vh,20px)}
+#garage #buy {min-height:clamp(40px,9.7vh,70px)}
+#garage #options {scrollbar-color:#a1ae89 var(--ink)}
+#garage #options .field button {color:var(--ice)}
+#garage #swatches button {height:clamp(26px,6.5vh,64px);transform:none;border-radius:1px}
+@media(max-width:840px){
+  #garage aside {width:41%;font-size:12px}
+  #garage #carTitle {width:51%}
+  #garage #type {letter-spacing:.06em}
+  #garage #editPlate {left:35%}
+}
+/* A pause always has a clear return action. */
+#overlay {
+  align-items:flex-start;justify-content:center;text-align:left;gap:0;
+  padding-left:var(--inset);background:linear-gradient(90deg,#080d14fe,#09111aeb 31%,#080d1450 85%);
+  animation:none
+}
+.pitSheet {width:min(45vw,540px);max-height:94dvh;display:flex;flex-direction:column;gap:1.45vh;overflow-y:auto;touch-action:pan-y;scrollbar-width:thin}
+.pitSheet>* {flex-shrink:0}
+#overlay .sessionMark {font-size:.8em;display:flex;align-items:center;gap:.5em;color:var(--ice);text-transform:uppercase;letter-spacing:.12em}
+#overlayTitle {color:#d1dae2;letter-spacing:.06em}
+#overlay h2 {font-size:min(10vh,7.2vw);margin:0 0 .8vh}
+#result {font-size:clamp(14px,3.3vh,28px)}
+#earnings {color:var(--ice);font-size:.8em;line-height:1.3}
+#overlay .actions {display:flex;flex-wrap:wrap;justify-content:flex-start;gap:1.2vh}
+#overlay .actions button,#overlay .pitSheet>button {
+  min-height:clamp(36px,9vh,64px);color:var(--paper);background:#1d2731f5;
+  border:var(--rule);text-decoration:none;justify-content:flex-start;
+  font:var(--race);font-size:clamp(16px,3.55vh,30px);text-transform:uppercase;padding:.4em 1em;
+}
+#overlay #again {width:100%;justify-content:space-between;color:var(--ink);background:var(--ice)}
+#overlay #again:after {content:"❯";font:600 1em sans-serif}
+#overlay .actions button:not(#again) {flex:auto}
+#overlay .pitSheet button:hover {border-color:var(--ice)}
+#film #reelTop,#film #reelBar {background:#0c1018eb;border:var(--rule);border-radius:0}
+#film #reelTop strong {display:flex;align-items:center;gap:.6em}
+#film #reelTop svg {color:var(--ice);width:2em}
+#film button {background:var(--slate);color:var(--paper)}
+#film #export {color:var(--ink)}
+#portrait {background:#0b1017;color:var(--paper)}
+#portrait svg {color:var(--ice)}
+@media(prefers-reduced-motion:reduce){
+  #menu *,#garage *,dialog *,#overlay *,#hud * {transition:none!important;animation:none!important}
+  [data-mode=end] #countdown {display:none}
+  #boot .trackline:before {width:100%}
+}
+
+#profiles #profilePicker {
+  font:inherit;height:auto;min-height:44px;width:auto;border:none;color:white;
+  background:none;align-content:center
+}
+#profiles #profilePicker:hover {color:var(--ice)}
+#profileList {width:min(92vw,490px);padding:clamp(12px,3vh,30px)}
+#profileList header {display:flex;justify-content:space-between;align-items:center;margin-bottom:2vh}
+#profileList header button {font-size:1.5em}
+#handlingChoices button {
+  width:100%;min-height:clamp(52px,14vh,92px);background:#222a35;
+  border-left:4px solid transparent;justify-content:start;text-align:left;
+  padding:0 1em;gap:.55em;color:#d6dce4;margin-top:6px
+}
+#handlingChoices strong {font:var(--race);font-size:1.5em;text-transform:uppercase;color:white;width:27%}
+#handlingChoices [aria-pressed=true] {border-color:var(--ice);background:#343d30}
+#handlingChoices [aria-pressed=true] strong {color:var(--ice)}
+#handlingChoices [aria-pressed=true]:after {content:"✓";margin-left:auto;color:var(--ice)}
+[data-mode=end] #pauseControls {display:none}
+#events[open] #editFormat {color:var(--ice);background:var(--slate);border:var(--rule);border-radius:2px}
+#events[open] header button[data-close] {border-radius:2px}
+#events[open] #eventChoices button {background:none;color:var(--silver);border:none;border-bottom:2px solid #ffffff20;border-radius:0}
+#events[open] #eventChoices button[aria-pressed=true] {background:#dbff4110;color:var(--ice);border-color:var(--ice);box-shadow:none}
+#events[open] #obstacles button {border-radius:1px}
+:is(#events[open] #routes,#lanTuning[open] #lanTracks) button[aria-pressed] {border-radius:1px}
+#landscape[open] {
+  display:grid;grid-template-columns:1fr 1fr;gap:2vh 2vw;align-items:start;
+  width:min(92vw,840px);padding:clamp(12px,3vh,32px)
+}
+#landscape[open] h2 {grid-column:1/-1;margin:0}
+#landscape[open] .switches {display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0}
+#landscape[open] #seasons {grid-template-columns:repeat(3,1fr)}
+#landscape[open] .switches button {min-height:clamp(30px,9.5vh,60px);padding:0 2px}
+#landscape[open] #exposure {margin:2vh 0 0 3%;vertical-align:middle;max-width:44%}
+#landscape[open] .go {margin:0 0 0 auto;grid-column:1/-1;width:49%;min-width:0;min-height:clamp(36px,10vh,60px);padding:0}
+#garage #bonus, #garage #editPlate {min-height:36px}
+#lanPanel #lanFormat {background:#172029;color:var(--ice);border:var(--rule)}
+#atlas #stops button[aria-pressed=true] {background:#29323a}
+@media(max-height:360px){
+  #eventBtn .modeTitle {padding-bottom:1.8vh}
+  #myRecords {min-height:35px}
+  .pitSheet {gap:1vh}
+  #overlay .actions button,#overlay .pitSheet>button {min-height:33px;padding:.3em .75em}
+}
+@media(max-width:700px) {
+  #eventBtn .routeText {padding-left:.55em}
+  #eventBtn .trackSelect {gap:.6em}
+  #nav #cityBtn {padding:0}
+  #garage .balance b {font-size:18px}
+  #overlay .pitSheet {width:50vw}
+}
+
+/* Three red lamps follow the game clock, including a suspended or network start. */
+#countdown[data-phase=start]::before {
+  content:"";display:block;margin:0 auto 1vh;width:4.5vh;height:1.7vh;transform:skew(-16deg);
+  background:var(--middle,#46505d);box-shadow:-5.3vh 0 var(--leftLamp,#46505d),5.3vh 0 var(--rightLamp,#46505d)
+}
+#countdown:is([data-lamps="1"],[data-lamps="2"],[data-lamps="3"]) {--leftLamp:#ff5439}
+#countdown:is([data-lamps="2"],[data-lamps="3"]) {--middle:#ff5439}
+#countdown[data-lamps="3"] {--rightLamp:#ff5439}
+
+/* Short runs only. Buttons retain their hit areas and input is never held for motion. */
+@keyframes pullIn {from {opacity:.1;translate:var(--entry,-18px 0)}}
+@keyframes dock {from {translate:0 10px;opacity:.94}}
+@keyframes unfold {from {scale:0 1}}
+@keyframes traceLap {from {stroke-dasharray:1;stroke-dashoffset:1} to {stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes shiftStripe {from {translate:-320% 0;opacity:0} to {translate:0;opacity:1}}
+@media (prefers-reduced-motion:no-preference) {
+  body {--takeoff:cubic-bezier(.17,.82,.23,1)}
+  .ignition #modeTitle,.pitSheet h2 {animation:pullIn 235ms var(--takeoff)}
+  .ignition .modeTitle i,.pitSheet .sessionMark::after {
+    transform-origin:left;animation:unfold 275ms 75ms var(--takeoff) backwards
+  }
+  .pitSheet .sessionMark::after {content:"";width:4em;height:.95em;background:var(--grid);font-size:.62em}
+  .ignition .trackSelect,.pitSheet .actions {animation:pullIn 195ms 45ms var(--takeoff) backwards}
+  .ignition #start::after {animation:shiftStripe 360ms 90ms var(--takeoff) backwards}
+  #circuit polygon,:is(#routes,#lanTracks) [aria-pressed=true] polygon {
+    animation:traceLap 420ms ease-out
+  }
+  body dialog[open]:not(#padSetup) {animation:dock 175ms var(--takeoff)}
+  dialog[open] header h2 {animation:pullIn 190ms var(--takeoff)}
+  #events[open] #eventChoices button[aria-pressed=true]::after {
+    content:"";position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--ice);
+    transform-origin:left;animation:unfold 200ms var(--takeoff)
+  }
+  #events[open] #eventChoices button[aria-pressed=true] {position:relative;border-color:transparent}
+  #garage aside,#eventOptions,#lanLobby,#film>div:last-child {
+    --entry:22px 0;animation:pullIn 210ms var(--takeoff)
+  }
+  #garage #options>*,#lanSetup,#graphics :is(#visualPanel,#drivePanel,#fpsPanel) {
+    --entry:0 6px;animation:pullIn 140ms var(--takeoff)
+  }
+  #meters i {transform-origin:left;animation:unfold 285ms var(--takeoff)}
+  #meters span:nth-child(2) i {animation-duration:335ms}
+  #meters span:last-child i {animation-duration:385ms}
+  #start svg:last-child,.trackSelect .more {transition:translate 115ms ease-out}
+  #start:is(:active,:focus-visible) svg:last-child {translate:5px 0}
+  #eventBtn:active .more {translate:0 3px}
+}
+
+#lanPanel #lanEdit {margin-left:auto;background:var(--ice);color:var(--ink);font-weight:800}
+#lanRoom {flex:1}
+#lanTuning[open] {
+  width:min(96vw,1120px);display:grid;padding:2.2vh 1.7vw;
+  grid-template-columns:minmax(0,1fr) minmax(234px,34%);gap:1.7vh 1.6vw;font-size:clamp(12px,3vh,18px)
+}
+#lanTuning header {display:flex;align-items:center;justify-content:space-between;grid-column:1/-1}
+@media(max-width:680px){#steering header {flex-wrap:wrap} #steering header button {font-size:12px;padding:.4em .5em}}
+#trackSale {width:min(90vw,400px);padding:22px;color:white;background:#101927;border:1px solid #47566a}
+#trackSale button {min-height:44px;padding:8px 15px}
+#trackSale #trackBuy {background:var(--ice);color:#081522}
+#trackSale #trackBuy:disabled {opacity:.45}
+#trackSale::backdrop {background:#03060bc9}
+:is(#routes,#lanTracks) [data-cost]::after {content:attr(data-cost);color:#ffdd82;font-size:.88em;background:#07101ce6;padding:2px 5px}
+#lanTracks {display:grid;grid-template-columns:repeat(3,1fr);gap:1vh;grid-template-rows:repeat(3,1fr) auto}
+#lanTuning[open] #lanTracks button[aria-pressed]:last-child {
+  grid-column:1/-1;background:#242c36;align-items:center;justify-content:center;
+  min-height:clamp(34px,9vh,62px);font-size:1.08em
+}
+#lanConditions {display:flex;flex-direction:column;gap:1.35vh;justify-content:space-between}
+#lanConditions label {font-weight:700}
+#lanAmount {font:var(--race);font-size:1.32em;color:var(--ice)}
+#lanCars,#lanConditions small {color:#c4cfda;font-size:.94em;letter-spacing:normal}
+#lanStep {display:grid;grid-template-columns:15% 1fr 15%;gap:.5em}
+#lanStep button {font-size:1.5em;background:var(--slate);min-height:32px}
+#lanRivals {width:100%;margin:0;touch-action:none;accent-color:var(--ice)}
+#lanConditions .switches {display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#lanConditions #lanHours {grid-template-columns:repeat(4,1fr)}
+#lanConditions .switches button {min-height:clamp(30px,9vh,53px);padding:0 .1em;font-size:.96em}
+#lanConditions .go {width:100%;min-height:clamp(36px,10vh,60px);padding:0;margin:0}
+@media(max-height:370px) {
+  #lanTuning[open] #lanTracks button[aria-pressed] {min-height:52px;padding:.32em}
+  #lanConditions {gap:3px}
+  #lanConditions #lanHours button {font-size:10px}
+  #lanTuning[open] header button[data-close] {height:32px}
+  #lanTuning[open] {gap:4px 10px;padding:5px 10px}
+  #lanPanel #lanLobby button {font-size:12px;padding:.35em .65em;min-height:33px}
+}
+
+/* GT 6.2. Keep the timing window and the fuel readout in one thumb target. */
+#hud #pads, #testPad #pads {display:block}
+#hud #pads {opacity:var(--pad-alpha,1)}
+#testPad #pads #nitro {display:none}
+#padSetup {--hud-base:max(2.2vh,env(safe-area-inset-bottom))}
+@media (any-pointer:fine), (hover:hover) {
+  body[data-mode="play"]:not([data-flag]) #hud[data-pads-hidden] #nitro {visibility:visible}
+  #hud[data-pads-hidden] #nitro:not([data-placed]) {left:auto;right:3vw;bottom:6vh;transform:none}
+}
+/* Keep the saved layout measurable on resize. The editor re-parents #pads. */
+#hud[data-pads-hidden] > #pads {visibility:hidden}
+#pads #nitro {
+  --flame:#64f7f6;position:absolute;bottom:calc(var(--hud-base) + max(58px,14vh));left:50%;transform:translateX(-50%);
+  touch-action:none;pointer-events:auto;z-index:3;
+  background:#07141eea;border:1px solid #85bfc781;border-bottom:3px solid var(--flame);
+  display:grid;grid-template-columns:auto 1fr;align-items:center;
+  font:var(--race);font-size:clamp(13px,3.2vh,24px);
+  width:clamp(94px,14vw,182px);height:auto;min-height:clamp(46px,12vh,86px);
+  padding:.5em .65em;gap:.26em;letter-spacing:.025em;
+  color:var(--flame);border-radius:5px
+}
+[data-steer="4"] #pads #nitro {left:46vw;transform:none}
+#pads #nitro svg {fill:currentColor;stroke:none;width:1.22em;height:1.6em;grid-row:1/3}
+#nitro span {display:flex;align-items:baseline;gap:.4em;justify-content:space-between}
+#nitro b {font:inherit;white-space:nowrap}
+#nitro output {font-size:.91em;color:white;font-variant-numeric:tabular-nums}
+#nitro i {position:relative;display:block;min-height:6px;background:#4a626d}
+#nitro em {position:absolute;inset:0;background:var(--flame);transform-origin:left}
+#nitro:is([data-kind=aim],[data-kind=hit]) i:after {content:"";position:absolute;inset:-3px 26% -3px 40%;background:#ffdd586e;border-inline:2px solid #ffdd58}
+#pads #nitro:is([data-kind=hit],[data-kind=full]) {--flame:#ffdc50;background:#332410ee}
+#pads #nitro[data-kind=burn] {--flame:var(--ice)}
+#pads #nitro:active {background:#273950}
+#nitro small:not(:empty) {position:absolute;bottom:calc(100% + 4px);right:0;background:#07111de6;padding:.3em .7em;color:white;white-space:nowrap}
+#drivePanel {max-height:65dvh;overflow-y:auto;touch-action:pan-y;padding-right:.7em}
+#drivePanel p {margin:.65em 0 1em;line-height:1.35;color:var(--silver)}
+#drivePanel .tuneLine {display:flex;gap:1em;align-items:center;padding:.75em 0}
+#drivePanel input[type=range] {flex:1}
+#drivePanel .switches {margin:.38em 0}
+#drivePanel #driveTabs {margin:0 0 1.25vh;border-bottom:var(--rule)}
+#drivePanel #driveTabs button {background:none;color:var(--silver);border:0;border-bottom:3px solid transparent;min-height:clamp(34px,9vh,64px)}
+#drivePanel #driveTabs button[aria-pressed=true] {color:var(--ice);border-color:var(--ice)}
+#drivePanel section {position:static;height:auto;font-size:.97em}
+#drivePanel section>p {margin:.48em 0 .72em}
+#drivePanel #customDrive {padding:.2em 0}
+@media(max-height:400px) {
+  #drivePanel section .switches button {min-height:32px}
+  #drivePanel .tuneLine {padding:.25em 0}
+  #drivePanel section>p {font-size:.93em}
+}
+#drivePanel .switches button {padding-inline:.45em;min-height:40px}
+#radio {width:min(630px,88vw);max-height:93dvh;overflow:auto}
+#radio #songs {grid-template-columns:1fr 1fr}
+#radio #songs button {align-items:flex-start;justify-content:center;flex-direction:column;gap:.12em;min-height:clamp(40px,12vh,66px)}
+#radio #songs button:nth-child(4){grid-area:4/2}
+#radio #songs button:nth-child(7){grid-area:4/1}
+#radio #songs button:nth-child(3){grid-column:span 2}
+#musicStatus:not(:empty) {padding-top:.6em;color:var(--ice);overflow-wrap:anywhere}
+#hud.crash[data-rail=left] {box-shadow:inset 9vh 0 11vh -4vh #ff6327aa}
+#hud.crash[data-rail=right] {box-shadow:inset -9vh 0 11vh -4vh #ff6327aa}

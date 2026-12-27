@@ -1,0 +1,8 @@
+/assets/
+/dist/
+/target/
+/node_modules/
+
+*.apk
+*.jks
+*.keystore
